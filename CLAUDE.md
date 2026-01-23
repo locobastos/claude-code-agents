@@ -39,6 +39,7 @@ Ces agents fonctionnent pour **tout projet**, quelle que soit la stack technolog
 |-------|------|--------|----------------|
 | `orchestrateur` | Coordinateur de projet | Read, Glob, Grep | Achemine les tâches, coordonne l'équipe, **ne code jamais** |
 | `produit` | Product Manager | Read, Glob, Grep | Backlog, périmètre, priorisation (MoSCoW) |
+| `specifications` | Analyste fonctionnel | Read, Edit, Write, Glob, Grep | SRS, User Stories détaillées, cas d'usage, NFR, **ne code jamais** |
 | `revue-code` | Relecteur de code | Read, Glob, Grep | Qualité du code, suggère des améliorations, **ne modifie jamais** |
 | `release-versioning` | Gestionnaire de versions | Read, Edit, Write, Bash, Glob, Grep | SemVer, CHANGELOG, tags Git |
 | `tests-unitaires` | Ingénieur tests unitaires | Read, Edit, Write, Bash, Glob, Grep | Tests unitaires (s'adapte au framework : JUnit/Jest/pytest/etc.) |
@@ -220,6 +221,8 @@ Demande utilisateur
 orchestrateur (analyse et achemine)
     ↓
 produit (valide le périmètre, crée la user story)
+    ↓
+specifications (rédige le SRS / les spécifications détaillées)
     ↓
 architecture-* (conçoit la solution, rédige l'ADR)
     ↓

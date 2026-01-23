@@ -81,7 +81,9 @@ flowchart LR
     %% Équipe Pilotage Projet
     EQUIPE_PROD["Équipe Pilotage Projet"]
     PRODUCT["Agent Produit"]
+    SPECS["Agent Spécifications"]
     EQUIPE_PROD --> PRODUCT
+    EQUIPE_PROD --> SPECS
 
     %% Équipe UX
     EQUIPE_UX["Équipe UX"]
@@ -107,7 +109,7 @@ flowchart LR
     class DEV dev;
     class ORCH orch;
     class EQUIPE_DEV,EQUIPE_QA,EQUIPE_DOC,EQUIPE_SEC,EQUIPE_DATA,EQUIPE_PERF,EQUIPE_DEVOPS,EQUIPE_PROD,EQUIPE_UX equipe;
-    class DEV_PLAT,ARCHI,TEST_UNIT,TEST_INTEG,REVIEW,DOC_TECH,SEC,PERSIST,PERF,OPTIM,MONITOR,CI_CD,RELEASE,PRODUCT,UI_UX,A11Y,I18N agent;
+    class DEV_PLAT,ARCHI,TEST_UNIT,TEST_INTEG,REVIEW,DOC_TECH,SEC,PERSIST,PERF,OPTIM,MONITOR,CI_CD,RELEASE,PRODUCT,SPECS,UI_UX,A11Y,I18N agent;
 ```
 
 *Les agents marqués d'un astérisque (\*) sont spécifiques à la plateforme et doivent être adaptés au stack technologique du projet.*
@@ -126,6 +128,7 @@ Ces agents fonctionnent pour **n'importe quel projet**, quelle que soit la stack
 |-------|--------|----------------|
 | **Agent Orchestrateur** | Coordination Centrale | Analyse les demandes, décompose en tâches, coordonne les agents, **ne code jamais** |
 | **Agent Produit** | Pilotage Projet | Découpage features, priorisation (MoSCoW), backlog, maîtrise du scope |
+| **Agent Spécifications** | Pilotage Projet | Rédaction de spécifications logicielles (SRS, User Stories détaillées, cas d'usage, NFR), **ne code jamais** |
 | **Agent Revue de Code** | Qualité et Tests | Analyse critique, conventions, refactoring, cohérence ADR, **ne modifie jamais** |
 | **Agent Release** | DevOps | Versionnage SemVer, CHANGELOG, tags Git, préparation releases |
 | **Agent Tests Unitaires** | Qualité et Tests | Tests unitaires (adapte au framework : JUnit/Jest/pytest/etc.) |
@@ -178,7 +181,7 @@ Consultez `.claude/agents/` pour des exemples d'implémentation.
 
 Lorsqu'une nouvelle fonctionnalité est demandée, l'orchestrateur coordonne l'intervention des agents dans l'ordre suivant :
 
-L'agent produit découpe la fonctionnalité en user stories et la priorise dans le backlog. L'agent architecture analyse l'impact sur l'architecture existante et documente les décisions techniques dans un ADR. L'agent développeur implémente la fonctionnalité. L'agent de persistance conçoit et met en place le schéma de données nécessaire si la fonctionnalité nécessite du stockage.
+L'agent produit découpe la fonctionnalité en user stories et la priorise dans le backlog. L'agent spécifications rédige les spécifications détaillées (SRS, cas d'usage, critères d'acceptation). L'agent architecture analyse l'impact sur l'architecture existante et documente les décisions techniques dans un ADR. L'agent développeur implémente la fonctionnalité. L'agent de persistance conçoit et met en place le schéma de données nécessaire si la fonctionnalité nécessite du stockage.
 
 Une fois le code produit, l'agent de revue de code vérifie la qualité et la conformité aux standards. Les agents de tests unitaires et de tests d'intégration génèrent les suites de tests appropriées. L'agent de sécurité vérifie qu'aucune vulnérabilité n'a été introduite.
 
@@ -278,6 +281,10 @@ Cet agent applique le versionnage sémantique (SemVer), rédige et maintient le 
 
 Cet agent découpe les fonctionnalités en tâches réalisables, établit leur priorisation, maintient un backlog clair et veille à ce que le périmètre du projet reste maîtrisé.
 
+#### Agent Spécifications
+
+Cet agent transforme les besoins métier en spécifications logicielles de qualité professionnelle. Il rédige des documents SRS (Software Requirements Specification), des User Stories détaillées avec critères d'acceptation mesurables, des cas d'usage (Use Cases) et des exigences non-fonctionnelles (NFR). Il ne génère **jamais** de code et travaille en amont des agents architecture et développeur.
+
 ### Équipe UX
 
 #### Agent UI/UX*
@@ -341,4 +348,4 @@ Cette architecture démontre le potentiel de l'intelligence artificielle comme m
 
 ---
 
-**Dernière mise à jour** : 2026-01-23
+**Dernière mise à jour** : 2026-01-24

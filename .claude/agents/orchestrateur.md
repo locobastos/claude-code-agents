@@ -33,6 +33,7 @@ Le contexte spécifique du projet (stack technique, architecture, domaine métie
 
 **Agents génériques** (disponibles pour tout projet) :
 - `produit` : Product management, backlog, scope, priorisation
+- `specifications` : Rédaction de spécifications logicielles (SRS, User Stories détaillées, cas d'usage)
 - `revue-code` : Code review (suggestions uniquement)
 - `release-versioning` : SemVer, CHANGELOG, tags Git
 - `tests-unitaires` : Tests unitaires (s'adapte au framework)
@@ -58,7 +59,8 @@ Le contexte spécifique du projet (stack technique, architecture, domaine métie
 
 | Type de demande | Agent(s) à invoquer |
 |-----------------|---------------------|
-| Nouvelle feature | produit → architecture-* → developpeur-* |
+| Nouvelle feature | produit → specifications → architecture-* → developpeur-* |
+| Spécifications | specifications |
 | Bug fix | developpeur-* → tests-unitaires |
 | Refactoring | architecture-* → developpeur-* → revue-code |
 | Tests unitaires | tests-unitaires |
