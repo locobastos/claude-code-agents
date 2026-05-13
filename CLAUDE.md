@@ -18,7 +18,7 @@ Ce dépôt met en œuvre une **architecture d'agents IA multi-agents** pour le d
 
 Le système d'agents IA se compose de :
 - **7 agents génériques** : fonctionnent pour tout projet (orchestrateur, produit, revue de code, etc.)
-- **Plus de 11 agents spécifiques à la plateforme** : adaptés à la stack technologique (Android, Web, Backend, etc.)
+- **Plus de 11 agents spécifiques à la plateforme** : adaptés à la stack technologique (Android, .NET, C++, Web, Backend, etc.)
 
 ### Fonctionnement
 
@@ -82,6 +82,29 @@ Les agents portant le suffixe `*` s'adaptent à votre stack technologique. Exemp
 | `optimisation-csharp` | Optimiseur de performance | Span<T>, ArrayPool, optimisations mémoire |
 | `i18n-csharp` | Internationalisation | Fichiers .resx, localisation |
 
+#### Stack de développement C++ (Desktop Windows)
+
+| Agent | Rôle | Responsabilité |
+|-------|------|----------------|
+| `developpeur-cpp` | Développeur C++ | **SEUL agent** générant du code de production C++ (C++17, RAII, Google Style) |
+| `architecture-cpp` | Architecte C++ | Décisions architecturales, ADR, organisation CMake, stratégie ABI |
+| `persistance-cpp` | Persistance des données | SQLite via SQLiteCpp, JSON (nlohmann), migrations de schéma |
+| `tests-integration-cpp` | Tests d'intégration | GoogleTest avec dépendances réelles, QtTest pour l'UI, flux E2E |
+| `ui-ux-cpp` | Designer UI/UX | Patterns Qt 6 Widgets/QML, design Fluent, ergonomie |
+| `accessibilite-cpp` | Accessibilité | WCAG 2.1 AA, QAccessible, compatibilité Narrator/NVDA |
+| `ci-cd-cpp` | Ingénieur CI/CD | GitHub Actions, builds MSVC, cache vcpkg, CPack/WIX |
+| `monitoring-cpp` | Monitoring | spdlog + fmt, crash reporting (Crashpad/Sentry), télémétrie opt-in |
+| `performance-cpp` | Analyste performance | Tracy, Google Benchmark, sanitizers, profilage (**analyse uniquement**) |
+| `optimisation-cpp` | Optimiseur de performance | Move semantics, std::pmr, localité de cache, parallélisation |
+| `i18n-cpp` | Internationalisation | Qt Linguist (.ts/.qm), lupdate/lrelease, pluriels, formats locaux |
+
+**Stack par défaut supposée par les agents C++** (modifiable via le CLAUDE.md du projet) :
+- C++17, MSVC, Windows desktop
+- CMake 3.20+ avec presets, vcpkg en mode manifest
+- Qt 6 (Widgets), GoogleTest + GMock, SQLite + SQLiteCpp, spdlog + fmt
+- Google C++ Style Guide, clang-tidy + cppcheck + IWYU
+- GitHub Actions pour la CI/CD
+
 #### Créer des agents pour d'autres plateformes
 
 Pour adapter ce système au **Web**, au **Backend** ou à d'autres plateformes, créez des variantes :
@@ -99,7 +122,7 @@ Pour adapter ce système au **Web**, au **Backend** ou à d'autres plateformes, 
 - `persistance-backend` : PostgreSQL/MongoDB/Redis
 - `ci-cd-backend` : Docker, Kubernetes, déploiement cloud
 
-**Note** : les agents Android et C#/.NET sont déjà disponibles. Copiez les agents existants depuis `.claude/agents/` et adaptez leur contenu à votre stack.
+**Note** : les agents Android, C#/.NET et C++ sont déjà disponibles. Copiez les agents existants depuis `.claude/agents/` et adaptez leur contenu à votre stack.
 
 ---
 
