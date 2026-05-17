@@ -160,6 +160,27 @@ Les agents portant le suffixe `*` s'adaptent à votre stack technologique. Exemp
 - Google C++ Style Guide, clang-tidy + cppcheck + IWYU
 - GitHub Actions pour la CI/CD
 
+#### Stack C++ Serveur (services réseau / backend) — niveau 3 `serveur`
+
+| Agent | Rôle | Responsabilité |
+|-------|------|----------------|
+| `developpeur-cpp-serveur` | Développeur C++ | **SEUL agent** générant du code de production C++ (C++17/20, I/O asynchrone, Asio) |
+| `architecture-cpp-serveur` | Architecte C++ | Décisions architecturales, ADR, conception d'API (gRPC/REST), scalabilité |
+| `persistance-cpp-serveur` | Persistance des données | PostgreSQL (libpqxx), cache Redis, pooling de connexions, transactions |
+| `tests-integration-cpp-serveur` | Tests d'intégration | GoogleTest avec base/réseau réels, client/serveur in-process, tests de charge |
+| `ci-cd-cpp-serveur` | Ingénieur CI/CD | GitHub Actions (MSVC + Linux), images Docker, registre, déploiement |
+| `monitoring-cpp-serveur` | Monitoring | Logs structurés spdlog, métriques Prometheus, tracing OpenTelemetry, health checks |
+| `performance-cpp-serveur` | Analyste performance | Profilage débit/latence, tests de charge, p99 (**analyse uniquement**) |
+| `optimisation-cpp-serveur` | Optimiseur de performance | Réduction d'allocations, zero-copy, lock-free, batching, réglage des pools |
+
+**Stack par défaut supposée par les agents C++ Serveur** (modifiable via le CLAUDE.md du projet) :
+- C++17 (C++20 optionnel), MSVC + Linux (GCC/Clang) — les serveurs sont souvent multiplateformes
+- CMake 3.20+ avec presets, vcpkg en mode manifest
+- Boost.Asio, gRPC + Protobuf, GoogleTest + GMock, spdlog + fmt
+- PostgreSQL (libpqxx), Redis, SQLite pour les déploiements mono-nœud
+- Google C++ Style Guide, clang-tidy + cppcheck + IWYU
+- Docker, GitHub Actions pour la CI/CD
+
 #### Agents C++ partagés — niveau 2 (`-cpp`)
 
 Agents C++ génériques, partagés par toutes les spécificités C++ via la cascade (utilisés lorsqu'aucun agent de niveau 3 n'existe pour le rôle) :
@@ -196,7 +217,7 @@ Pour adapter ce système au **Web**, au **Backend** ou à d'autres plateformes, 
 ```
 /
 ├── .claude/
-│   └── agents/              # Définitions des agents IA (29+ agents)
+│   └── agents/              # Définitions des agents IA (60 agents)
 │       ├── orchestrateur.md
 │       ├── produit.md
 │       ├── revue-code.md
