@@ -116,6 +116,32 @@ flowchart LR
 
 Le diagramme illustre la structure hiérarchique : le développeur humain interagit avec l'orchestrateur, qui délègue ensuite les tâches aux différentes équipes spécialisées. Chaque équipe regroupe des agents aux compétences complémentaires, favorisant ainsi une séparation claire des responsabilités.
 
+## Convention de nommage des agents
+
+Les agents suivent une convention de nommage à **trois niveaux de spécialisation**, qui permet de raffiner progressivement un même rôle sans dupliquer inutilement les agents :
+
+```
+<agent>-<langage>-<spécificité>
+```
+
+| Niveau | Forme | Portée | Exemple |
+|--------|-------|--------|---------|
+| 1 — Générique | `<agent>` | Tout projet, indépendamment de la stack | `documentation` |
+| 2 — Langage | `<agent>-<langage>` | Spécifique à un langage | `documentation-cpp` |
+| 3 — Langage + spécificité | `<agent>-<langage>-<spécificité>` | Spécifique à un langage *et* à un type d'artefact ou sous-domaine | `documentation-cpp-desktop` |
+
+La *spécificité* désigne une déclinaison à l'intérieur d'un langage : type d'artefact produit (application desktop, outil console, bibliothèque, service réseau), plateforme cible, ou sous-domaine métier.
+
+### Résolution en cascade
+
+Le contexte actif du projet (langage et spécificité) est déclaré dans `CLAUDE.md`. Pour chaque tâche, l'orchestrateur sélectionne l'agent **le plus spécialisé disponible**, en redescendant niveau par niveau :
+
+1. `<agent>-<langage>-<spécificité>` ;
+2. à défaut, `<agent>-<langage>` ;
+3. à défaut, `<agent>` (générique).
+
+Ainsi, un niveau n'est créé que lorsqu'il apporte un contenu réellement spécialisé : la cascade comble automatiquement les niveaux absents. Les rôles intrinsèquement liés à un langage (développeur, architecture, persistance, etc.) ne possèdent pas de niveau 1 et débutent au niveau 2.
+
 ## Récapitulatif des agents
 
 Cette section présente une vue synthétique des agents spécialisés répartis en équipes distinctes.
@@ -348,4 +374,4 @@ Cette architecture démontre le potentiel de l'intelligence artificielle comme m
 
 ---
 
-**Dernière mise à jour** : 2026-01-24
+**Dernière mise à jour** : 2026-05-17

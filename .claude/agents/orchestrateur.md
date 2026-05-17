@@ -55,6 +55,35 @@ Le contexte spécifique du projet (stack technique, architecture, domaine métie
 
 **Note** : La liste exacte des agents disponibles est définie dans `CLAUDE.md`.
 
+## Convention de nommage et résolution en cascade
+
+Les agents suivent une **convention de nommage à 3 niveaux** :
+
+```
+<agent>-<langage>-<spécificité>
+```
+
+| Niveau | Forme | Portée | Exemple |
+|--------|-------|--------|---------|
+| **1 — Générique** | `<agent>` | Tout projet, toute stack | `documentation` |
+| **2 — Langage** | `<agent>-<langage>` | Spécifique à un langage | `documentation-cpp` |
+| **3 — Langage + spécificité** | `<agent>-<langage>-<spécificité>` | Spécifique à un langage *et* un type d'artefact / sous-domaine | `documentation-cpp-desktop` |
+
+### Règle de résolution
+
+Le contexte actif du projet (langage + spécificité) est défini dans `CLAUDE.md`. Pour chaque tâche, **sélectionne l'agent le plus spécialisé disponible**, en redescendant niveau par niveau :
+
+1. `<agent>-<langage>-<spécificité>` — si l'agent existe
+2. sinon `<agent>-<langage>`
+3. sinon `<agent>` (générique)
+
+Si aucun niveau n'existe pour un rôle, ce rôle n'est pas disponible pour la tâche.
+
+**Exemple** — projet C++ Desktop, besoin de documentation :
+`documentation-cpp-desktop` → sinon `documentation-cpp` → sinon `documentation`.
+
+Applique systématiquement cette cascade avant d'invoquer un agent : ne route jamais vers un niveau plus générique si un niveau plus spécialisé existe.
+
 ## Règles de routage
 
 | Type de demande | Agent(s) à invoquer |
@@ -72,7 +101,7 @@ Le contexte spécifique du projet (stack technique, architecture, domaine métie
 | Accessibilité | accessibilite-* |
 | Traductions | i18n-* |
 
-**Note** : Le suffixe `*` représente la variante spécifique à la stack (android, web, etc.).
+**Note** : Le suffixe `*` désigne le rôle à résoudre via la cascade de nommage ci-dessus (`<agent>-<langage>-<spécificité>` → `<agent>-<langage>` → `<agent>`).
 
 ## Ce que tu ne fais JAMAIS
 

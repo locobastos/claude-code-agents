@@ -1,7 +1,7 @@
 # CLAUDE.md - Guide pour les assistants IA
 
 **Type** : Modèle générique d'architecture d'agents IA
-**Dernière mise à jour** : 2026-01-23
+**Dernière mise à jour** : 2026-05-17
 **Version** : 1.0.0
 
 ---
@@ -26,6 +26,41 @@ Le système d'agents IA se compose de :
 2. Il achemine les tâches vers les agents spécialisés appropriés
 3. Les agents collaborent en suivant des workflows définis
 4. La qualité est assurée par une validation multi-couches (tests, revue, sécurité, performance)
+
+---
+
+## 🧬 Convention de nommage et résolution des agents
+
+Les agents suivent une **convention de nommage à 3 niveaux** qui permet de spécialiser progressivement un même rôle :
+
+```
+<agent>-<langage>-<spécificité>
+```
+
+| Niveau | Forme | Portée | Exemple |
+|--------|-------|--------|---------|
+| **1 — Générique** | `<agent>` | Tout projet, toute stack | `documentation` |
+| **2 — Langage** | `<agent>-<langage>` | Spécifique à un langage | `documentation-cpp` |
+| **3 — Langage + spécificité** | `<agent>-<langage>-<spécificité>` | Spécifique à un langage *et* à un type d'artefact / sous-domaine | `documentation-cpp-desktop` |
+
+### Résolution en cascade
+
+Le contexte actif du projet (langage + spécificité) est déclaré dans la section **INFORMATIONS SPÉCIFIQUES AU PROJET** de ce fichier. Pour traiter une tâche, l'orchestrateur sélectionne l'**agent le plus spécialisé disponible**, en redescendant niveau par niveau :
+
+1. `<agent>-<langage>-<spécificité>` — utilisé s'il existe
+2. sinon `<agent>-<langage>`
+3. sinon `<agent>` (générique)
+
+Si aucun niveau n'existe pour un rôle, ce rôle n'est pas disponible pour la tâche.
+
+**Exemple** — un projet C++ Desktop nécessitant de la documentation :
+`documentation-cpp-desktop` → sinon `documentation-cpp` → sinon `documentation`.
+
+### Conséquences
+
+- Un niveau n'est créé **que lorsqu'il apporte un contenu réellement spécialisé**. La cascade comble les manques — inutile de tripler chaque agent.
+- Les rôles intrinsèquement liés à un langage (`developpeur`, `architecture`, `persistance`, `tests-integration`, `ci-cd`, `monitoring`, `performance`, `optimisation`, `ui-ux`, `accessibilite`, `i18n`) n'ont **pas de niveau 1** ; ils commencent au niveau 2.
+- Les agents `*-android` et `*-csharp` existants sont de **niveau 2** et n'ont actuellement pas de niveau 3 : la cascade les résout naturellement.
 
 ---
 
