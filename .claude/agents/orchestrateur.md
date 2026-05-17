@@ -41,17 +41,17 @@ Le contexte spécifique du projet (stack technique, architecture, domaine métie
 - `securite` : Audits de sécurité (OWASP, s'adapte à la plateforme)
 
 **Agents spécifiques** (varient selon la stack technique du projet) :
-- `architecture-*` : Décisions architecturales, ADR (ex: architecture-android, architecture-csharp, architecture-cpp)
-- `developpeur-*` : Implémentation code (ex: developpeur-android, developpeur-csharp, developpeur-cpp)
-- `persistance-*` : Couche données (ex: persistance-android, persistance-csharp, persistance-cpp)
-- `tests-integration-*` : Tests E2E (ex: tests-integration-android, tests-integration-csharp, tests-integration-cpp)
-- `ui-ux-*` : Design et UX (ex: ui-ux-android, ui-ux-csharp, ui-ux-cpp)
-- `accessibilite-*` : Accessibilité (ex: accessibilite-android, accessibilite-csharp, accessibilite-cpp)
-- `ci-cd-*` : Pipelines CI/CD (ex: ci-cd-android, ci-cd-csharp, ci-cd-cpp)
-- `monitoring-*` : Observabilité (ex: monitoring-android, monitoring-csharp, monitoring-cpp)
-- `performance-*` : Analyse performance (ex: performance-android, performance-csharp, performance-cpp)
-- `optimisation-*` : Optimisations (ex: optimisation-android, optimisation-csharp, optimisation-cpp)
-- `i18n-*` : Internationalisation (ex: i18n-android, i18n-csharp, i18n-cpp)
+- `architecture-*` : Décisions architecturales, ADR (ex: architecture-android, architecture-csharp, architecture-cpp-desktop)
+- `developpeur-*` : Implémentation code (ex: developpeur-android, developpeur-csharp, developpeur-cpp-desktop)
+- `persistance-*` : Couche données (ex: persistance-android, persistance-csharp, persistance-cpp-desktop)
+- `tests-integration-*` : Tests E2E (ex: tests-integration-android, tests-integration-csharp, tests-integration-cpp-desktop)
+- `ui-ux-*` : Design et UX (ex: ui-ux-android, ui-ux-csharp, ui-ux-cpp-desktop)
+- `accessibilite-*` : Accessibilité (ex: accessibilite-android, accessibilite-csharp, accessibilite-cpp-desktop)
+- `ci-cd-*` : Pipelines CI/CD (ex: ci-cd-android, ci-cd-csharp, ci-cd-cpp-desktop)
+- `monitoring-*` : Observabilité (ex: monitoring-android, monitoring-csharp, monitoring-cpp-desktop)
+- `performance-*` : Analyse performance (ex: performance-android, performance-csharp, performance-cpp-desktop)
+- `optimisation-*` : Optimisations (ex: optimisation-android, optimisation-csharp, optimisation-cpp-desktop)
+- `i18n-*` : Internationalisation (ex: i18n-android, i18n-csharp, i18n-cpp-desktop)
 
 **Note** : La liste exacte des agents disponibles est définie dans `CLAUDE.md`.
 

@@ -117,24 +117,24 @@ Les agents portant le suffixe `*` s'adaptent à votre stack technologique. Exemp
 | `optimisation-csharp` | Optimiseur de performance | Span<T>, ArrayPool, optimisations mémoire |
 | `i18n-csharp` | Internationalisation | Fichiers .resx, localisation |
 
-#### Stack de développement C++ (Desktop Windows)
+#### Stack C++ Desktop (GUI, Qt 6) — niveau 3 `desktop`
 
 | Agent | Rôle | Responsabilité |
 |-------|------|----------------|
-| `developpeur-cpp` | Développeur C++ | **SEUL agent** générant du code de production C++ (C++17, RAII, Google Style) |
-| `architecture-cpp` | Architecte C++ | Décisions architecturales, ADR, organisation CMake, stratégie ABI |
-| `persistance-cpp` | Persistance des données | SQLite via SQLiteCpp, JSON (nlohmann), migrations de schéma |
-| `tests-integration-cpp` | Tests d'intégration | GoogleTest avec dépendances réelles, QtTest pour l'UI, flux E2E |
-| `ui-ux-cpp` | Designer UI/UX | Patterns Qt 6 Widgets/QML, design Fluent, ergonomie |
-| `accessibilite-cpp` | Accessibilité | WCAG 2.1 AA, QAccessible, compatibilité Narrator/NVDA |
-| `ci-cd-cpp` | Ingénieur CI/CD | GitHub Actions, builds MSVC, cache vcpkg, CPack/WIX |
-| `monitoring-cpp` | Monitoring | spdlog + fmt, crash reporting (Crashpad/Sentry), télémétrie opt-in |
-| `performance-cpp` | Analyste performance | Tracy, Google Benchmark, sanitizers, profilage (**analyse uniquement**) |
-| `optimisation-cpp` | Optimiseur de performance | Move semantics, std::pmr, localité de cache, parallélisation |
-| `i18n-cpp` | Internationalisation | Qt Linguist (.ts/.qm), lupdate/lrelease, pluriels, formats locaux |
+| `developpeur-cpp-desktop` | Développeur C++ | **SEUL agent** générant du code de production C++ (C++17, RAII, Google Style) |
+| `architecture-cpp-desktop` | Architecte C++ | Décisions architecturales, ADR, organisation CMake, décomposition en modules internes |
+| `persistance-cpp-desktop` | Persistance des données | SQLite via SQLiteCpp, JSON (nlohmann), migrations de schéma |
+| `tests-integration-cpp-desktop` | Tests d'intégration | GoogleTest avec dépendances réelles, QtTest pour l'UI, flux E2E |
+| `ui-ux-cpp-desktop` | Designer UI/UX | Patterns Qt 6 Widgets/QML, design Fluent, ergonomie |
+| `accessibilite-cpp-desktop` | Accessibilité | WCAG 2.1 AA, QAccessible, compatibilité Narrator/NVDA |
+| `ci-cd-cpp-desktop` | Ingénieur CI/CD | GitHub Actions, builds MSVC, cache vcpkg, CPack/WIX |
+| `monitoring-cpp-desktop` | Monitoring | spdlog + fmt, crash reporting (Crashpad/Sentry), télémétrie opt-in |
+| `performance-cpp-desktop` | Analyste performance | Tracy, Google Benchmark, sanitizers, profilage (**analyse uniquement**) |
+| `optimisation-cpp-desktop` | Optimiseur de performance | Move semantics, std::pmr, localité de cache, parallélisation |
+| `i18n-cpp-desktop` | Internationalisation | Qt Linguist (.ts/.qm), lupdate/lrelease, pluriels, formats locaux |
 
-**Stack par défaut supposée par les agents C++** (modifiable via le CLAUDE.md du projet) :
-- C++17, MSVC, Windows desktop
+**Stack par défaut supposée par les agents C++ Desktop** (modifiable via le CLAUDE.md du projet) :
+- C++17, MSVC, Windows desktop GUI
 - CMake 3.20+ avec presets, vcpkg en mode manifest
 - Qt 6 (Widgets), GoogleTest + GMock, SQLite + SQLiteCpp, spdlog + fmt
 - Google C++ Style Guide, clang-tidy + cppcheck + IWYU
