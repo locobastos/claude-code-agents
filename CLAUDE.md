@@ -140,6 +140,36 @@ Les agents portant le suffixe `*` s'adaptent à votre stack technologique. Exemp
 - Google C++ Style Guide, clang-tidy + cppcheck + IWYU
 - GitHub Actions pour la CI/CD
 
+#### Stack C++ Console (CLI / service / bibliothèque) — niveau 3 `console`
+
+| Agent | Rôle | Responsabilité |
+|-------|------|----------------|
+| `developpeur-cpp-console` | Développeur C++ | **SEUL agent** générant du code de production C++ (C++17, RAII, Win32, services) |
+| `architecture-cpp-console` | Architecte C++ | Décisions architecturales, ADR, stratégie ABI, organisation CMake/bibliothèques |
+| `persistance-cpp-console` | Persistance des données | SQLite via SQLiteCpp, JSON (nlohmann), migrations de schéma |
+| `tests-integration-cpp-console` | Tests d'intégration | GoogleTest avec dépendances réelles, processus enfants Win32, E2E CLI/service |
+| `ci-cd-cpp-console` | Ingénieur CI/CD | GitHub Actions, builds MSVC, cache vcpkg, CPack/WIX |
+| `monitoring-cpp-console` | Monitoring | spdlog + fmt, crash reporting (Crashpad/Sentry), télémétrie opt-in |
+| `performance-cpp-console` | Analyste performance | Tracy, Google Benchmark, sanitizers, profilage (**analyse uniquement**) |
+| `optimisation-cpp-console` | Optimiseur de performance | Move semantics, std::pmr, localité de cache, parallélisation |
+
+**Stack par défaut supposée par les agents C++ Console** (modifiable via le CLAUDE.md du projet) :
+- C++17, MSVC, Windows console / service / bibliothèque
+- CMake 3.20+ avec presets, vcpkg en mode manifest
+- Pas d'UI ; API Win32, GoogleTest + GMock, SQLite + SQLiteCpp, spdlog + fmt
+- Google C++ Style Guide, clang-tidy + cppcheck + IWYU
+- GitHub Actions pour la CI/CD
+
+#### Agents C++ partagés — niveau 2 (`-cpp`)
+
+Agents C++ génériques, partagés par toutes les spécificités C++ via la cascade (utilisés lorsqu'aucun agent de niveau 3 n'existe pour le rôle) :
+
+| Agent | Rôle | Responsabilité |
+|-------|------|----------------|
+| `documentation-cpp` | Rédacteur technique | README, CONTRIBUTING, Doxygen, index des ADR, diagrammes Mermaid |
+| `tests-unitaires-cpp` | Ingénieur tests unitaires | Tests unitaires GoogleTest/GMock, fixtures, couverture |
+| `securite-cpp` | Spécialiste sécurité | Audit de sécurité C++/Windows (mémoire, validation d'entrées, durcissement MSVC) |
+
 #### Créer des agents pour d'autres plateformes
 
 Pour adapter ce système au **Web**, au **Backend** ou à d'autres plateformes, créez des variantes :
